@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace League\Glide\Responses;
+namespace Anil\GlideLaravel\Responses;
 
 use DateTimeImmutable;
 use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
+use League\Glide\Responses\ResponseFactoryInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 

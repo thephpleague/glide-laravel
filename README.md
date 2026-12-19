@@ -18,7 +18,7 @@ Pass the factory to Glide's `ServerFactory` and return the generated image from 
 ```php
 use Illuminate\Http\Request;
 use League\Glide\ServerFactory;
-use League\Glide\Responses\LaravelResponseFactory;
+use Anil\GlideLaravel\Responses\LaravelResponseFactory;
 
 Route::get('img/{path}', function (Request $request, string $path) {
     $server = ServerFactory::create([
@@ -32,6 +32,8 @@ Route::get('img/{path}', function (Request $request, string $path) {
 ```
 
 Passing the request enables `304 Not Modified` answers for conditional requests. Responses are public and cached for one year, with `Last-Modified` set from the cached file.
+
+> **Upgrading:** the class moved from `League\Glide\Responses\LaravelResponseFactory` to `Anil\GlideLaravel\Responses\LaravelResponseFactory`. The old name still works as a deprecated alias.
 
 ## Requirements
 

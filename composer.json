@@ -46,12 +46,18 @@
   },
   "autoload": {
     "psr-4": {
-      "League\\Glide\\": "src/"
+      "Anil\\GlideLaravel\\": "src/",
+      "League\\Glide\\": "legacy/"
     }
   },
   "minimum-stability": "stable",
   "config": {
     "sort-packages": true
   },
-  "prefer-stable": true
+  "prefer-stable": true,
+  "autoload-dev": {
+    "psr-4": {
+      "Anil\\GlideLaravel\\Tests\\": "tests/"
+    }
+  }
 }

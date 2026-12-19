@@ -1,6 +1,8 @@
 <?php
 
-namespace League\Glide\Responses;
+namespace Anil\GlideLaravel\Tests\Responses;
+
+use Anil\GlideLaravel\Responses\LaravelResponseFactory;
 
 use Mockery;
 use PHPUnit\Framework\TestCase;
@@ -16,7 +18,7 @@ class LaravelResponseFactoryTest extends TestCase
     public function testCreateInstance()
     {
         $this->assertInstanceOf(
-            'League\Glide\Responses\LaravelResponseFactory',
+            LaravelResponseFactory::class,
             new LaravelResponseFactory()
         );
     }
@@ -57,5 +59,13 @@ class LaravelResponseFactoryTest extends TestCase
         $response = (new LaravelResponseFactory($request))->create($cache, '');
 
         $this->assertSame(304, $response->getStatusCode());
+    }
+
+    public function testLegacyClassIsStillAvailable()
+    {
+        $this->assertInstanceOf(
+            LaravelResponseFactory::class,
+            new \League\Glide\Responses\LaravelResponseFactory()
+        );
     }
 }
