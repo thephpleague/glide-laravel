@@ -28,8 +28,8 @@
   "require": {
     "php": "^8.2",
     "league/flysystem": "^3.0",
-    "league/glide": "^4.2|^3.0",
-    "symfony/http-foundation": "^5.4|^6.4|^7.0|^8.0"
+    "league/glide": "^4.2 || ^3.0",
+    "symfony/http-foundation": "^5.4 || ^6.4 || ^7.0 || ^8.0"
   },
   "require-dev": {
     "mockery/mockery": "^1.6.12",
