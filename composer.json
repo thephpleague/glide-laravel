@@ -19,29 +19,39 @@
       "name": "Jonathan Reinink",
       "email": "jonathan@reinink.ca",
       "homepage": "https://reinink.ca/"
+    },
+    {
+      "name": "Anil Kumar Thakur",
+      "homepage": "https://github.com/anilkumarthakur60"
     }
   ],
   "require": {
     "php": "^8.2",
     "league/flysystem": "^3.0",
     "league/glide": "^4.2|^3.0",
-    "symfony/http-foundation": "^8.2|^7.0|^6.0|^5.0"
+    "symfony/http-foundation": "^5.4|^6.4|^7.0|^8.0"
   },
   "require-dev": {
-    "mockery/mockery": "^1.0",
-    "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5 || ^12.5",
-    "larastan/larastan": "^3.16",
-    "orchestra/testbench": "^9.0 || ^10.0 || ^11.0"
+    "mockery/mockery": "^1.6",
+    "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5",
+    "phpstan/phpstan": "^2.0"
   },
   "scripts": {
     "test": "phpunit --configuration=phpunit.xml.dist",
-    "analyse": "phpstan analyse --no-progress"
+    "analyse": "phpstan analyse --no-progress --memory-limit=512M",
+    "check": [
+      "@analyse",
+      "@test"
+    ]
   },
   "autoload": {
     "psr-4": {
       "League\\Glide\\": "src/"
     }
   },
-  "minimum-stability": "dev",
+  "minimum-stability": "stable",
+  "config": {
+    "sort-packages": true
+  },
   "prefer-stable": true
 }

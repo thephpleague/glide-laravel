@@ -26,6 +26,7 @@ class LaravelResponseFactoryTest extends TestCase
         $cache = Mockery::mock('League\Flysystem\FilesystemOperator', function ($mock) {
             $mock->shouldReceive('mimeType')->andReturn('image/jpeg')->once();
             $mock->shouldReceive('fileSize')->andReturn(0)->once();
+            $mock->shouldReceive('lastModified')->andReturn(1700000000)->once();
             $mock->shouldReceive('readStream');
         });
 
@@ -37,6 +38,7 @@ class LaravelResponseFactoryTest extends TestCase
         $this->assertEquals('0', $response->headers->get('Content-Length'));
         $this->assertStringContainsString(gmdate('D, d M Y H:i', strtotime('+1 years')), $response->headers->get('Expires'));
         $this->assertEquals('max-age=31536000, public', $response->headers->get('Cache-Control'));
+        $this->assertEquals('Tue, 14 Nov 2023 22:13:20 GMT', $response->headers->get('Last-Modified'));
     }
 
     public function testCreateReturnsNotModified()

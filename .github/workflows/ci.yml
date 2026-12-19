@@ -2,7 +2,8 @@ name: CI
 on:
   push:
     branches:
-      - "**"
+      - master
+      - 2.x
     tags:
       - "v*"
   pull_request:
@@ -38,22 +39,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - php: "8.2"
-            laravel: "^12.0"
-          - php: "8.3"
-            laravel: "^12.0"
-          - php: "8.3"
-            laravel: "^13.0"
-          - php: "8.4"
-            laravel: "^12.0"
-          - php: "8.4"
-            laravel: "^13.0"
-          - php: "8.5"
-            laravel: "^12.0"
-          - php: "8.5"
-            laravel: "^13.0"
-    name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}
+        php: ["8.2", "8.3", "8.4", "8.5"]
+        stability: [prefer-lowest, prefer-stable]
+    name: PHP ${{ matrix.php }} / ${{ matrix.stability }}
 
     steps:
       - name: Checkout
@@ -63,14 +51,10 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: gd, exif
           coverage: none
 
-      - name: Install Laravel test dependency
-        run: composer require --dev "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update
-
       - name: Install dependencies
-        run: composer update --prefer-stable --prefer-dist --no-interaction --no-progress
+        run: composer update --${{ matrix.stability }} --prefer-dist --no-interaction --no-progress
 
       - name: Run tests
         run: composer test
