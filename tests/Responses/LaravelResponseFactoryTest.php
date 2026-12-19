@@ -38,4 +38,22 @@ class LaravelResponseFactoryTest extends TestCase
         $this->assertStringContainsString(gmdate('D, d M Y H:i', strtotime('+1 years')), $response->headers->get('Expires'));
         $this->assertEquals('max-age=31536000, public', $response->headers->get('Cache-Control'));
     }
+
+    public function testCreateReturnsNotModified()
+    {
+        $lastModified = 1700000000;
+        $cache = Mockery::mock('League\Flysystem\FilesystemOperator', function ($mock) use ($lastModified) {
+            $mock->shouldReceive('mimeType')->andReturn('image/jpeg');
+            $mock->shouldReceive('fileSize')->andReturn(0);
+            $mock->shouldReceive('lastModified')->andReturn($lastModified);
+            $mock->shouldReceive('readStream');
+        });
+
+        $request = \Symfony\Component\HttpFoundation\Request::create('/');
+        $request->headers->set('If-Modified-Since', gmdate('D, d M Y H:i:s', $lastModified).' GMT');
+
+        $response = (new LaravelResponseFactory($request))->create($cache, '');
+
+        $this->assertSame(304, $response->getStatusCode());
+    }
 }

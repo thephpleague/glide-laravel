@@ -22,8 +22,9 @@
     }
   ],
   "require": {
-    "php": "^8.0.2",
-    "league/glide": "^4.2|^3.0|^2.0",
+    "php": "^8.2",
+    "league/flysystem": "^3.0",
+    "league/glide": "^4.2|^3.0",
     "symfony/http-foundation": "^8.2|^7.0|^6.0|^5.0"
   },
   "require-dev": {

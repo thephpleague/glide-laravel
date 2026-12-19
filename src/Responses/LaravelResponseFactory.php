@@ -16,7 +16,7 @@ class LaravelResponseFactory implements ResponseFactoryInterface
     protected ?Request $request;
 
     /**
-     * Create SymfonyResponseFactory instance.
+     * Create LaravelResponseFactory instance.
      * @param  Request|null  $request  Request object to check "is not modified".
      */
     public function __construct(?Request $request = null)
@@ -55,5 +55,3 @@ class LaravelResponseFactory implements ResponseFactoryInterface
         return $response;
     }
 }
-
-

@@ -1,0 +1,7 @@
+* text=auto
+/tests export-ignore
+/.github export-ignore
+/phpunit.xml.dist export-ignore
+/phpstan.neon export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
