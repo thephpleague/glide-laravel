@@ -32,7 +32,7 @@
     "symfony/http-foundation": "^5.4|^6.4|^7.0|^8.0"
   },
   "require-dev": {
-    "mockery/mockery": "^1.6",
+    "mockery/mockery": "^1.6.12",
     "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5",
     "phpstan/phpstan": "^2.0"
   },
