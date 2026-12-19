@@ -51,6 +51,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
+          extensions: gd, exif
           coverage: none
 
       - name: Install dependencies
