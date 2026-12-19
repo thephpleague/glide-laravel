@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Anil\GlideLaravel\Responses;
 
 use DateTimeImmutable;
+use Exception;
 use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
 use League\Glide\Responses\ResponseFactoryInterface;
@@ -32,6 +33,7 @@ class LaravelResponseFactory implements ResponseFactoryInterface
      * @param  string  $path  The cached file path.
      *
      * @throws FilesystemException
+     * @throws Exception
      */
     public function create(FilesystemOperator $cache, string $path): StreamedResponse
     {
