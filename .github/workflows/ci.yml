@@ -2,20 +2,58 @@ name: CI
 on:
   push:
     branches:
-      - "*"
+      - "**"
+    tags:
+      - "v*"
   pull_request:
     branches:
-      - "*"
+      - "**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
+      - name: Validate Composer package
+        run: composer validate --strict --no-check-publish
+
   test:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php: [8.2, 8.3, 8.4]
-        laravel: ["^12.0", "^11.0"]
-        dependency-version: [prefer-stable]
-    name: PHP${{ matrix.php }} | Laravel${{ matrix.laravel }} | ${{ matrix.dependency-version }}
+        include:
+          - php: "8.2"
+            laravel: "^12.0"
+          - php: "8.3"
+            laravel: "^12.0"
+          - php: "8.3"
+            laravel: "^13.0"
+          - php: "8.4"
+            laravel: "^12.0"
+          - php: "8.4"
+            laravel: "^13.0"
+          - php: "8.5"
+            laravel: "^12.0"
+          - php: "8.5"
+            laravel: "^13.0"
+    name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}
 
     steps:
       - name: Checkout
@@ -25,21 +63,45 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: intl, zip, pdo, pdo_mysql, pcntl, bcmath, gd, soap, xsl, xml, xmlrpc, mbstring, curl, json, dom, iconv, simplexml, xmlwriter, xmlreader, phar, posix, ctype, tokenizer, session, fileinfo, filter, hash, openssl, pcre, SPL, Reflection, calendar, exif, gettext, sockets, standard, date, libxml, zlib
+          extensions: gd, exif
           coverage: none
 
-      - name: Cache Composer dependencies
-        uses: actions/cache@v5
-        with:
-          path: |
-            ~/.composer/cache/files
-            ~/.cache/composer/files
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-composer-
+      - name: Install Laravel test dependency
+        run: composer require --dev "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update
 
       - name: Install dependencies
-        run: |
-          composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update
-          composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction
-          composer show
+        run: composer update --prefer-stable --prefer-dist --no-interaction --no-progress
+
+      - name: Run tests
+        run: composer test
+
+      - name: Run static analysis
+        run: composer analyse
+
+      - name: Audit dependencies
+        run: composer audit --no-interaction
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [validate, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: zip
+          coverage: none
+
+      - name: Build Composer package archive
+        run: composer archive --format=zip --dir="$RUNNER_TEMP"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/*.zip --generate-notes --verify-tag
